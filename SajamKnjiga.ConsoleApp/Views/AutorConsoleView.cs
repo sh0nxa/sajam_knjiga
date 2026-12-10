@@ -12,11 +12,15 @@ namespace SajamKnjiga.ConsoleApp.Views;
 // Po uzoru na VehicleConsoleView iz CRUDExample (vjezbe 3)
 class AutorConsoleView
 {
-    private readonly SajamService _service;
+    private readonly AutorService _autorService;
+    private readonly AdresaService _adresaService;
+    private readonly IzdavacService _izdavacService;
 
-    public AutorConsoleView(SajamService service)
+    public AutorConsoleView(AutorService autorService, AdresaService adresaService, IzdavacService izdavacService)
     {
-        _service = service;
+        _autorService = autorService;
+        _adresaService = adresaService;
+        _izdavacService = izdavacService;
     }
 
     public void RunMenu()
@@ -47,7 +51,7 @@ class AutorConsoleView
         switch (input)
         {
             case "1":
-                PrintAutori(_service.GetAutori());
+                PrintAutori(_autorService.GetAutori());
                 break;
             case "2":
                 AddAutor();
@@ -94,7 +98,7 @@ class AutorConsoleView
 
     private Autor? SelectAutor()
     {
-        List<Autor> autori = _service.GetAutori();
+        List<Autor> autori = _autorService.GetAutori();
         PrintAutori(autori);
         if (autori.Count == 0) return null;
 
@@ -112,8 +116,8 @@ class AutorConsoleView
         Autor autor = InputAutor();
         Adresa adresa = ConsoleViewUtils.InputAdresa();
 
-        autor.AdresaId = _service.DodajAdresu(adresa).Id;
-        _service.DodajAutora(autor);
+        autor.AdresaId = _adresaService.DodajAdresu(adresa).Id;
+        _autorService.DodajAutora(autor);
         Console.WriteLine("Autor je dodat.");
     }
 
@@ -124,11 +128,11 @@ class AutorConsoleView
 
         Console.WriteLine("(Enter zadrzava trenutnu vrednost)");
         Autor izmenjen = InputAutor(stari);
-        Izdavac? izdavac = _service.IzdavacKomeJeSef(stari.Id);
+        Izdavac? izdavac = _izdavacService.IzdavacKomeJeSef(stari.Id);
         
-        if (izdavac is not null && izmenjen.GodineIskustva < SajamService.MinGodinaIskustvaZaSefa)
+        if (izdavac is not null && izmenjen.GodineIskustva < IzdavacService.MinGodinaIskustvaZaSefa)
         {
-            Console.WriteLine($"Autor je sef izdavaca {izdavac.Naziv} i mora imati bar {SajamService.MinGodinaIskustvaZaSefa} godina iskustva. Izmena je odbijena.");
+            Console.WriteLine($"Autor je sef izdavaca {izdavac.Naziv} i mora imati bar {IzdavacService.MinGodinaIskustvaZaSefa} godina iskustva. Izmena je odbijena.");
             return;
         }
 
@@ -137,16 +141,16 @@ class AutorConsoleView
         izmenjen.Id = stari.Id;
         if (stari.Adresa is null)
         {
-            izmenjen.AdresaId = _service.DodajAdresu(izmenjenaAdresa).Id;
+            izmenjen.AdresaId = _adresaService.DodajAdresu(izmenjenaAdresa).Id;
         }
         else
         {
             izmenjenaAdresa.Id = stari.AdresaId;
-            _service.IzmeniAdresu(izmenjenaAdresa);
+            _adresaService.IzmeniAdresu(izmenjenaAdresa);
             izmenjen.AdresaId = stari.AdresaId;
         }
 
-        _service.IzmeniAutora(izmenjen);
+        _autorService.IzmeniAutora(izmenjen);
         Console.WriteLine("Autor je izmenjen.");
     }
 
@@ -161,7 +165,7 @@ class AutorConsoleView
             return;
         }
 
-        _service.ObrisiAutora(autor.Id);
+        _autorService.ObrisiAutora(autor.Id);
         Console.WriteLine("Autor je obrisan (uklonjen je sa svojih knjiga i sa mesta sefa izdavaca).");
     }
 }

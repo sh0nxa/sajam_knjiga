@@ -11,11 +11,15 @@ namespace SajamKnjiga.ConsoleApp.Views;
 // Po uzoru na VehicleConsoleView iz CRUDExample (vjezbe 3)
 class AdresaConsoleView
 {
-    private readonly SajamService _service;
+    private readonly AdresaService _adresaService;
+    private readonly PosetilacService _posetilacService;
+    private readonly AutorService _autorService;
 
-    public AdresaConsoleView(SajamService service)
+    public AdresaConsoleView(AdresaService adresaService, PosetilacService posetilacService, AutorService autorService)
     {
-        _service = service;
+        _adresaService = adresaService;
+        _posetilacService = posetilacService;
+        _autorService = autorService;
     }
 
     public void RunMenu()
@@ -46,7 +50,7 @@ class AdresaConsoleView
         switch (input)
         {
             case "1":
-                PrintAdrese(_service.GetAdrese());
+                PrintAdrese(_adresaService.GetAdrese());
                 break;
             case "2":
                 AddAdresa();
@@ -81,11 +85,11 @@ class AdresaConsoleView
     private string KoKoristi(int adresaId)
     {
         List<string> imena = new();
-        foreach (Posetilac p in _service.GetPosetioci().FindAll(p => p.AdresaId == adresaId))
+        foreach (Posetilac p in _posetilacService.GetPosetioci().FindAll(p => p.AdresaId == adresaId))
         {
             imena.Add($"{p.Ime} {p.Prezime} (posetilac)");
         }
-        foreach (Autor a in _service.GetAutori().FindAll(a => a.AdresaId == adresaId))
+        foreach (Autor a in _autorService.GetAutori().FindAll(a => a.AdresaId == adresaId))
         {
             imena.Add($"{a.Ime} {a.Prezime} (autor)");
         }
@@ -94,7 +98,7 @@ class AdresaConsoleView
 
     private Adresa? SelectAdresa()
     {
-        List<Adresa> adrese = _service.GetAdrese();
+        List<Adresa> adrese = _adresaService.GetAdrese();
         PrintAdrese(adrese);
         if (adrese.Count == 0) return null;
 
@@ -110,7 +114,7 @@ class AdresaConsoleView
     private void AddAdresa()
     {
         Adresa adresa = ConsoleViewUtils.InputAdresa();
-        _service.DodajAdresu(adresa);
+        _adresaService.DodajAdresu(adresa);
         Console.WriteLine("Adresa je dodata.");
     }
 
@@ -122,7 +126,7 @@ class AdresaConsoleView
         Console.WriteLine("(Enter zadrzava trenutnu vrednost)");
         Adresa izmenjena = ConsoleViewUtils.InputAdresa(stara);
         izmenjena.Id = stara.Id;
-        _service.IzmeniAdresu(izmenjena);
+        _adresaService.IzmeniAdresu(izmenjena);
         Console.WriteLine("Adresa je izmenjena.");
     }
 
@@ -131,7 +135,7 @@ class AdresaConsoleView
         Adresa? adresa = SelectAdresa();
         if (adresa is null) return;
 
-        if (_service.AdresaSeKoristi(adresa.Id))
+        if (_adresaService.AdresaSeKoristi(adresa.Id))
         {
             Console.WriteLine("Adresa se koristi i ne moze se obrisati.");
             return;
@@ -143,7 +147,7 @@ class AdresaConsoleView
             return;
         }
 
-        _service.ObrisiAdresu(adresa.Id);
+        _adresaService.ObrisiAdresu(adresa.Id);
         Console.WriteLine("Adresa je obrisana.");
     }
 }

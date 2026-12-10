@@ -12,11 +12,15 @@ namespace SajamKnjiga.ConsoleApp.Views;
 // Po uzoru na VehicleConsoleView iz CRUDExample (vjezbe 3)
 class KupovinaConsoleView
 {
-    private readonly SajamService _service;
+    private readonly KupovinaService _kupovinaService;
+    private readonly PosetilacService _posetilacService;
+    private readonly KnjigaService _knjigaService;
 
-    public KupovinaConsoleView(SajamService service)
+    public KupovinaConsoleView(KupovinaService kupovinaService, PosetilacService posetilacService, KnjigaService knjigaService)
     {
-        _service = service;
+        _kupovinaService = kupovinaService;
+        _posetilacService = posetilacService;
+        _knjigaService = knjigaService;
     }
 
     public void RunMenu()
@@ -47,7 +51,7 @@ class KupovinaConsoleView
         switch (input)
         {
             case "1":
-                PrintKupovine(_service.GetKupovine());
+                PrintKupovine(_kupovinaService.GetKupovine());
                 break;
             case "2":
                 AddKupovina();
@@ -81,7 +85,7 @@ class KupovinaConsoleView
 
     private int InputPosetilacId()
     {
-        List<Posetilac> posetioci = _service.GetPosetioci();
+        List<Posetilac> posetioci = _posetilacService.GetPosetioci();
         Console.WriteLine("Posetioci: " + string.Join(", ", posetioci.Select(p => $"{p.Id} - {p.Ime} {p.Prezime}")));
 
         while (true)
@@ -95,7 +99,7 @@ class KupovinaConsoleView
 
     private int InputKnjigaId()
     {
-        List<Knjiga> knjige = _service.GetKnjige();
+        List<Knjiga> knjige = _knjigaService.GetKnjige();
         Console.WriteLine("Knjige: " + string.Join(", ", knjige.Select(k => $"{k.Id} - {k.Naziv}")));
 
         while (true)
@@ -109,7 +113,7 @@ class KupovinaConsoleView
 
     private Kupovina? SelectKupovina()
     {
-        List<Kupovina> kupovine = _service.GetKupovine();
+        List<Kupovina> kupovine = _kupovinaService.GetKupovine();
         PrintKupovine(kupovine);
         if (kupovine.Count == 0) return null;
 
@@ -124,7 +128,7 @@ class KupovinaConsoleView
 
     private void AddKupovina()
     {
-        if (_service.GetPosetioci().Count == 0 || _service.GetKnjige().Count == 0)
+        if (_posetilacService.GetPosetioci().Count == 0 || _knjigaService.GetKnjige().Count == 0)
         {
             Console.WriteLine("Za kupovinu je potreban bar jedan posetilac i bar jedna knjiga.");
             return;
@@ -136,7 +140,7 @@ class KupovinaConsoleView
         int ocena = ConsoleViewUtils.InputInt("Ocena (1-5)", null, 1, 5);
         string komentar = ConsoleViewUtils.InputText("Komentar");
 
-        _service.DodajKupovinu(new Kupovina(posetilacId, knjigaId, datum, ocena, komentar));
+        _kupovinaService.DodajKupovinu(new Kupovina(posetilacId, knjigaId, datum, ocena, komentar));
         Console.WriteLine("Kupovina je dodata.");
     }
 
@@ -152,7 +156,7 @@ class KupovinaConsoleView
 
         Kupovina izmenjena = new Kupovina(stara.PosetilacId, stara.KnjigaId, datum, ocena, komentar);
         izmenjena.Id = stara.Id;
-        _service.IzmeniKupovinu(izmenjena);
+        _kupovinaService.IzmeniKupovinu(izmenjena);
         Console.WriteLine("Kupovina je izmenjena.");
     }
 
@@ -167,7 +171,7 @@ class KupovinaConsoleView
             return;
         }
 
-        _service.ObrisiKupovinu(kupovina.Id);
+        _kupovinaService.ObrisiKupovinu(kupovina.Id);
         Console.WriteLine("Kupovina je obrisana.");
     }
 }

@@ -12,11 +12,15 @@ namespace SajamKnjiga.ConsoleApp.Views;
 // Po uzoru na VehicleConsoleView iz CRUDExample (vjezbe 3)
 class KnjigaConsoleView
 {
-    private readonly SajamService _service;
+    private readonly KnjigaService _knjigaService;
+    private readonly AutorService _autorService;
+    private readonly IzdavacService _izdavacService;
 
-    public KnjigaConsoleView(SajamService service)
+    public KnjigaConsoleView(KnjigaService knjigaService, AutorService autorService, IzdavacService izdavacService)
     {
-        _service = service;
+        _knjigaService = knjigaService;
+        _autorService = autorService;
+        _izdavacService = izdavacService;
     }
 
     public void RunMenu()
@@ -47,7 +51,7 @@ class KnjigaConsoleView
         switch (input)
         {
             case "1":
-                PrintKnjige(_service.GetKnjige());
+                PrintKnjige(_knjigaService.GetKnjige());
                 break;
             case "2":
                 AddKnjiga();
@@ -96,7 +100,7 @@ class KnjigaConsoleView
 
     private int? InputIzdavacId(int? trenutni)
     {
-        List<Izdavac> izdavaci = _service.GetIzdavaci();
+        List<Izdavac> izdavaci = _izdavacService.GetIzdavaci();
         Console.WriteLine("Izdavaci: " + (izdavaci.Count == 0 ? "nema" : string.Join(", ", izdavaci.Select(i => $"{i.Id} - {i.Naziv}"))));
 
         while (true)
@@ -110,7 +114,7 @@ class KnjigaConsoleView
 
     private List<int> InputAutorIds(List<int>? trenutni)
     {
-        List<Autor> autori = _service.GetAutori();
+        List<Autor> autori = _autorService.GetAutori();
         Console.WriteLine("Autori: " + (autori.Count == 0 ? "nema" : string.Join(", ", autori.Select(a => $"{a.Id} - {a.Ime} {a.Prezime}"))));
 
         while (true)
@@ -125,7 +129,7 @@ class KnjigaConsoleView
 
     private Knjiga? SelectKnjiga()
     {
-        List<Knjiga> knjige = _service.GetKnjige();
+        List<Knjiga> knjige = _knjigaService.GetKnjige();
         PrintKnjige(knjige);
         if (knjige.Count == 0) return null;
 
@@ -144,10 +148,10 @@ class KnjigaConsoleView
         List<int> autorIds = InputAutorIds(null);
 
         // Knjiga se prvo sacuva da bi dobila ID, pa se pravi veza sa svakim autorom
-        Knjiga nova = _service.DodajKnjigu(knjiga);
+        Knjiga nova = _knjigaService.DodajKnjigu(knjiga);
         foreach (int autorId in autorIds)
         {
-            _service.DodajAutoraKnjizi(nova.Id, autorId);
+            _knjigaService.DodajAutoraKnjizi(nova.Id, autorId);
         }
         Console.WriteLine("Knjiga je dodata.");
     }
@@ -164,15 +168,15 @@ class KnjigaConsoleView
         List<int> noviAutori = InputAutorIds(stariAutori);
 
         izmenjena.Id = stara.Id;
-        _service.IzmeniKnjigu(izmenjena);
+        _knjigaService.IzmeniKnjigu(izmenjena);
 
         foreach (int autorId in stariAutori.Except(noviAutori))
         {
-            _service.UkloniAutoraSaKnjige(izmenjena.Id, autorId);
+            _knjigaService.UkloniAutoraSaKnjige(izmenjena.Id, autorId);
         }
         foreach (int autorId in noviAutori.Except(stariAutori))
         {
-            _service.DodajAutoraKnjizi(izmenjena.Id, autorId);
+            _knjigaService.DodajAutoraKnjizi(izmenjena.Id, autorId);
         }
         Console.WriteLine("Knjiga je izmenjena.");
     }
@@ -182,7 +186,7 @@ class KnjigaConsoleView
         Knjiga? knjiga = SelectKnjiga();
         if (knjiga is null) return;
 
-        if (_service.KnjigaImaKupovine(knjiga.Id))
+        if (_knjigaService.KnjigaImaKupovine(knjiga.Id))
         {
             Console.WriteLine("Knjiga ima kupovine i ne moze se obrisati.");
             return;
@@ -194,7 +198,7 @@ class KnjigaConsoleView
             return;
         }
 
-        _service.ObrisiKnjigu(knjiga.Id);
+        _knjigaService.ObrisiKnjigu(knjiga.Id);
         Console.WriteLine("Knjiga je obrisana (uklonjena je i sa listi zelja).");
     }
 }
