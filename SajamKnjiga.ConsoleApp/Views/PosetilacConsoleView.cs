@@ -12,11 +12,13 @@ namespace SajamKnjiga.ConsoleApp.Views;
 // Po uzoru na VehicleConsoleView iz CRUDExample (vjezbe 3)
 class PosetilacConsoleView
 {
-    private readonly SajamService _service;
+    private readonly PosetilacService _posetilacService;
+    private readonly AdresaService _adresaService;
 
-    public PosetilacConsoleView(SajamService service)
+    public PosetilacConsoleView(PosetilacService posetilacService, AdresaService adresaService)
     {
-        _service = service;
+        _posetilacService = posetilacService;
+        _adresaService = adresaService;
     }
 
     public void RunMenu()
@@ -47,7 +49,7 @@ class PosetilacConsoleView
         switch (input)
         {
             case "1":
-                PrintPosetioci(_service.GetPosetioci());
+                PrintPosetioci(_posetilacService.GetPosetioci());
                 break;
             case "2":
                 AddPosetilac();
@@ -95,7 +97,7 @@ class PosetilacConsoleView
 
     private Posetilac? SelectPosetilac()
     {
-        List<Posetilac> posetioci = _service.GetPosetioci();
+        List<Posetilac> posetioci = _posetilacService.GetPosetioci();
         PrintPosetioci(posetioci);
         if (posetioci.Count == 0) return null;
 
@@ -113,8 +115,8 @@ class PosetilacConsoleView
         Posetilac posetilac = InputPosetilac();
         Adresa adresa = ConsoleViewUtils.InputAdresa();
 
-        posetilac.AdresaId = _service.DodajAdresu(adresa).Id;
-        _service.DodajPosetioca(posetilac);
+        posetilac.AdresaId = _adresaService.DodajAdresu(adresa).Id;
+        _posetilacService.DodajPosetioca(posetilac);
         Console.WriteLine("Posetilac je dodat.");
     }
 
@@ -130,16 +132,16 @@ class PosetilacConsoleView
         izmenjen.Id = stari.Id;
         if (stari.Adresa is null)
         {
-            izmenjen.AdresaId = _service.DodajAdresu(izmenjenaAdresa).Id;
+            izmenjen.AdresaId = _adresaService.DodajAdresu(izmenjenaAdresa).Id;
         }
         else
         {
             izmenjenaAdresa.Id = stari.AdresaId;
-            _service.IzmeniAdresu(izmenjenaAdresa);
+            _adresaService.IzmeniAdresu(izmenjenaAdresa);
             izmenjen.AdresaId = stari.AdresaId;
         }
 
-        _service.IzmeniPosetioca(izmenjen);
+        _posetilacService.IzmeniPosetioca(izmenjen);
         Console.WriteLine("Posetilac je izmenjen.");
     }
 
@@ -154,7 +156,7 @@ class PosetilacConsoleView
             return;
         }
 
-        _service.ObrisiPosetioca(posetilac.Id);
+        _posetilacService.ObrisiPosetioca(posetilac.Id);
         Console.WriteLine("Posetilac je obrisan (zajedno sa njegovim kupovinama, listom zelja i adresom).");
     }
 }

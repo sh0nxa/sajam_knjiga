@@ -11,11 +11,22 @@ namespace SajamKnjiga.ConsoleApp.Views;
 // Glavni meni koji korisnika usmjerava na menije pojedinacnih entiteta, po uzoru na CRUDExample
 class MainConsoleView
 {
-    private readonly SajamService _service;
+    private readonly AdresaService _adresaService;
+    private readonly PosetilacService _posetilacService;
+    private readonly AutorService _autorService;
+    private readonly IzdavacService _izdavacService;
+    private readonly KnjigaService _knjigaService;
+    private readonly KupovinaService _kupovinaService;
 
-    public MainConsoleView(SajamService service)
+    public MainConsoleView(AdresaService adresaService, PosetilacService posetilacService, AutorService autorService,
+        IzdavacService izdavacService, KnjigaService knjigaService, KupovinaService kupovinaService)
     {
-        _service = service;
+        _adresaService = adresaService;
+        _posetilacService = posetilacService;
+        _autorService = autorService;
+        _izdavacService = izdavacService;
+        _knjigaService = knjigaService;
+        _kupovinaService = kupovinaService;
     }
 
     public void RunMenu()
@@ -48,22 +59,22 @@ class MainConsoleView
         switch (input)
         {
             case "1":
-                new PosetilacConsoleView(_service).RunMenu();
+                new PosetilacConsoleView(_posetilacService, _adresaService).RunMenu();
                 break;
             case "2":
-                new AutorConsoleView(_service).RunMenu();
+                new AutorConsoleView(_autorService, _adresaService, _izdavacService).RunMenu();
                 break;
             case "3":
-                new KnjigaConsoleView(_service).RunMenu();
+                new KnjigaConsoleView(_knjigaService, _autorService, _izdavacService).RunMenu();
                 break;
             case "4":
-                new IzdavacConsoleView(_service).RunMenu();
+                new IzdavacConsoleView(_izdavacService, _autorService).RunMenu();
                 break;
             case "5":
-                new KupovinaConsoleView(_service).RunMenu();
+                new KupovinaConsoleView(_kupovinaService, _posetilacService, _knjigaService).RunMenu();
                 break;
             case "6":
-                new AdresaConsoleView(_service).RunMenu();
+                new AdresaConsoleView(_adresaService, _posetilacService, _autorService).RunMenu();
                 break;
             default:
                 Console.WriteLine("Nepostojeca opcija.");
