@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 using SajamKnjiga.Core.Models;
+using SajamKnjiga.Core.Observer;
 using SajamKnjiga.Core.Storage;
 
 namespace SajamKnjiga.Core.DAO;
@@ -14,6 +15,10 @@ public class AdresaDao
 {
     private readonly List<Adresa> _adrese;
     private readonly Storage<Adresa> _storage;
+
+    // Observer (vjezbe 6). Posmatrace obavjestava PoveziReferenceService posle svake izmjene,
+    // tek kada su reference povezane (inace bi npr. novi posjetilac u tabeli bio bez adrese)
+    public readonly Subject AdresaSubject = new();
 
     public AdresaDao()
     {

@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 using SajamKnjiga.Core.Models;
+using SajamKnjiga.Core.Observer;
 using SajamKnjiga.Core.Storage;
 
 namespace SajamKnjiga.Core.DAO;
@@ -13,6 +14,10 @@ public class PosetilacDao
 {
     private readonly List<Posetilac> _posetioci;
     private readonly Storage<Posetilac> _storage;
+
+    // Observer (vjezbe 6). Posmatrace obavjestava PoveziReferenceService posle svake izmjene,
+    // tek kada su reference povezane (inace bi npr. novi posjetilac u tabeli bio bez adrese)
+    public readonly Subject PosetilacSubject = new();
 
     public PosetilacDao()
     {
