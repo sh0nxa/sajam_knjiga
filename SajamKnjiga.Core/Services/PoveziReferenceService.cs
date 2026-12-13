@@ -90,5 +90,19 @@ public class PoveziReferenceService
             kupovina.Posetilac?.Kupovine.Add(kupovina);
             kupovina.Knjiga?.Kupovine.Add(kupovina);
         }
+
+        ObavijestiPosmatrace();
+    }
+
+    // Observer: tek sada su podaci i reference spremni, pa javljamo svim posmatracima (npr. tabelama u WPF-u).
+    // Obavjestavaju se svi, jer jedna izmjena moze uticati na vise entiteta (npr. brisanje autora mijenja i izdavaca).
+    private void ObavijestiPosmatrace()
+    {
+        _adresaDao.AdresaSubject.NotifyObservers();
+        _posetilacDao.PosetilacSubject.NotifyObservers();
+        _autorDao.AutorSubject.NotifyObservers();
+        _izdavacDao.IzdavacSubject.NotifyObservers();
+        _knjigaDao.KnjigaSubject.NotifyObservers();
+        _kupovinaDao.KupovinaSubject.NotifyObservers();
     }
 }
