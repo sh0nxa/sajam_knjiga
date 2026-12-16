@@ -5,6 +5,7 @@ using SajamKnjiga.Core.Controllers;
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.Core.Observer;
 using SajamKnjiga.WPF.DTO;
+using SajamKnjiga.WPF.View;
 
 namespace SajamKnjiga.WPF;
 
@@ -79,8 +80,13 @@ public partial class MainWindow : Window, IObserver
     // Isti metod koriste stavka menija File > New i prvo dugme u toolbaru
     private void Dodaj_Click(object sender, RoutedEventArgs e)
     {
+        if (Tabovi.SelectedIndex == 0)
+        {
+            DodavanjePosetioca dijalog = new DodavanjePosetioca(_posetilacController);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
     }
-
     private void Izmeni_Click(object sender, RoutedEventArgs e)
     {
     }
