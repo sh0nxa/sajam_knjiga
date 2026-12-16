@@ -75,4 +75,66 @@ public partial class MainWindow : Window, IObserver
     {
         DatumVreme.Text = DateTime.Now.ToString("dd.MM.yyyy.  HH:mm:ss");
     }
+
+    // Isti metod koriste stavka menija File > New i prvo dugme u toolbaru
+    private void Dodaj_Click(object sender, RoutedEventArgs e)
+    {
+    }
+
+    private void Izmeni_Click(object sender, RoutedEventArgs e)
+    {
+    }
+
+    private void Obrisi_Click(object sender, RoutedEventArgs e)
+    {
+    }
+
+    private void Pretrazi_Click(object sender, RoutedEventArgs e)
+    {
+    }
+
+    // DAO upisuje u CSV posle svake izmjene, pa ovdje nema sta dodatno da se snimi
+
+    private void Sacuvaj_Click(object sender, RoutedEventArgs e)
+    {
+        MessageBox.Show("Svi podaci su sačuvani. Aplikacija ih čuva automatski posle svake izmene.",
+            "Save", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private void OtvoriPosetioce_Click(object sender, RoutedEventArgs e)
+    {
+        Tabovi.SelectedIndex = 0;
+    }
+
+    private void OtvoriAutore_Click(object sender, RoutedEventArgs e)
+    {
+        Tabovi.SelectedIndex = 1;
+    }
+
+    private void OtvoriKnjige_Click(object sender, RoutedEventArgs e)
+    {
+        Tabovi.SelectedIndex = 2;
+    }
+
+    private void OtvoriIzdavace_Click(object sender, RoutedEventArgs e)
+    {
+    }
+
+    private void Zatvori_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
+    private void OAplikaciji_Click(object sender, RoutedEventArgs e)
+    {
+        MessageBox.Show(
+            "Sajam knjiga, verzija 1.0\n\n" +
+            "Aplikacija za referenta sajma knjiga. Vodi evidenciju o posetiocima, autorima, " +
+            "knjigama, izdavačima i kupovinama.\n\n" +
+            "Autor: Djordje Gušić\n" +
+            "Rođen 2004. godine u Nevesinju. Student 3. godine na FTN, smjer E2.",
+            "About", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+
 }
