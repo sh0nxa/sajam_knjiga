@@ -118,8 +118,8 @@ public class PosetilacDTO : INotifyPropertyChanged, IDataErrorInfo
                 case "Ime": return ProvjeriTekst(Ime);
                 case "Prezime": return ProvjeriTekst(Prezime);
                 case "DatumRodjenja":
-                    if (DatumRodjenja == null) return "Datum rodjenja je obavezan.";
-                    if (DatumRodjenja > DateTime.Today) return "Datum rodjenja ne moze biti u buducnosti.";
+                    if (DatumRodjenja == null) return "Datum rođenja je obavezan.";
+                    if (DatumRodjenja > DateTime.Today) return "Datum rođenja ne može biti u budućnosti.";
                     return string.Empty;
                 case "KontaktTelefon":
                     if (string.IsNullOrWhiteSpace(KontaktTelefon)) return "Polje je obavezno.";
@@ -132,7 +132,7 @@ public class PosetilacDTO : INotifyPropertyChanged, IDataErrorInfo
                 case "BrojClanskeKarte": return ProvjeriTekst(BrojClanskeKarte);
                 case "TrenutnaGodinaClanstva":
                     if (!int.TryParse(TrenutnaGodinaClanstva, out int godina)) return "Unesite ceo broj.";
-                    if (godina < 1) return "Godina clanstva mora biti najmanje 1.";
+                    if (godina < 1) return "Godina članstva mora biti najmanje 1.";
                     return string.Empty;
                 case "Ulica": return ProvjeriTekst(Ulica);
                 case "Broj": return ProvjeriTekst(Broj);
