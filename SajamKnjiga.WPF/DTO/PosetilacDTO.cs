@@ -54,8 +54,8 @@ public class PosetilacDTO : INotifyPropertyChanged, IDataErrorInfo
         set { if (value != brojClanskeKarte) { brojClanskeKarte = value; OnPropertyChanged("BrojClanskeKarte"); } }
     }
 
-    private int trenutnaGodinaClanstva = 1;
-    public int TrenutnaGodinaClanstva
+    private string trenutnaGodinaClanstva = "1";
+    public string TrenutnaGodinaClanstva
     {
         get { return trenutnaGodinaClanstva; }
         set { if (value != trenutnaGodinaClanstva) { trenutnaGodinaClanstva = value; OnPropertyChanged("TrenutnaGodinaClanstva"); } }
@@ -131,7 +131,8 @@ public class PosetilacDTO : INotifyPropertyChanged, IDataErrorInfo
                     return string.Empty;
                 case "BrojClanskeKarte": return ProvjeriTekst(BrojClanskeKarte);
                 case "TrenutnaGodinaClanstva":
-                    if (TrenutnaGodinaClanstva < 1) return "Godina clanstva mora biti najmanje 1.";
+                    if (!int.TryParse(TrenutnaGodinaClanstva, out int godina)) return "Unesite ceo broj.";
+                    if (godina < 1) return "Godina clanstva mora biti najmanje 1.";
                     return string.Empty;
                 case "Ulica": return ProvjeriTekst(Ulica);
                 case "Broj": return ProvjeriTekst(Broj);
@@ -184,7 +185,7 @@ public class PosetilacDTO : INotifyPropertyChanged, IDataErrorInfo
         kontaktTelefon = posetilac.KontaktTelefon;
         email = posetilac.Email;
         brojClanskeKarte = posetilac.BrojClanskeKarte;
-        trenutnaGodinaClanstva = posetilac.TrenutnaGodinaClanstva;
+        trenutnaGodinaClanstva = posetilac.TrenutnaGodinaClanstva.ToString();
         status = posetilac.Status;
 
         if (posetilac.Adresa != null)
@@ -201,7 +202,7 @@ public class PosetilacDTO : INotifyPropertyChanged, IDataErrorInfo
     public Posetilac ToPosetilac()
     {
         Posetilac posetilac = new Posetilac(ime, prezime, DateOnly.FromDateTime(datumRodjenja!.Value),
-            kontaktTelefon, email, brojClanskeKarte, trenutnaGodinaClanstva, status, 0);
+            kontaktTelefon, email, brojClanskeKarte, int.Parse(trenutnaGodinaClanstva), status, 0);
         posetilac.Id = Id;
         return posetilac;
     }

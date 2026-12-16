@@ -51,8 +51,8 @@ public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
         set { if (value != brojLicneKarte) { brojLicneKarte = value; OnPropertyChanged("BrojLicneKarte"); } }
     }
 
-    private int godineIskustva;
-    public int GodineIskustva
+    private string godineIskustva = "0";
+    public string GodineIskustva
     {
         get { return godineIskustva; }
         set { if (value != godineIskustva) { godineIskustva = value; OnPropertyChanged("GodineIskustva"); } }
@@ -115,7 +115,8 @@ public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
                     return string.Empty;
                 case "BrojLicneKarte": return ProvjeriTekst(BrojLicneKarte);
                 case "GodineIskustva":
-                    if (GodineIskustva < 0) return "Godine iskustva ne mogu biti negativne.";
+                    if (!int.TryParse(GodineIskustva, out int godine)) return "Unesite ceo broj.";
+                    if (godine < 0) return "Godine iskustva ne mogu biti negativne.";
                     return string.Empty;
                 case "Ulica": return ProvjeriTekst(Ulica);
                 case "Broj": return ProvjeriTekst(Broj);
@@ -168,7 +169,7 @@ public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
         telefon = autor.Telefon;
         email = autor.Email;
         brojLicneKarte = autor.BrojLicneKarte;
-        godineIskustva = autor.GodineIskustva;
+        godineIskustva = autor.GodineIskustva.ToString();
 
         if (autor.Adresa != null)
         {
@@ -184,7 +185,7 @@ public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
     public Autor ToAutor()
     {
         Autor autor = new Autor(ime, prezime, DateOnly.FromDateTime(datumRodjenja!.Value),
-            telefon, email, brojLicneKarte, godineIskustva, 0);
+            telefon, email, brojLicneKarte, int.Parse(godineIskustva), 0);
         autor.Id = Id;
         return autor;
     }
