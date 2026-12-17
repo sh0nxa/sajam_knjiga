@@ -68,7 +68,12 @@ public class KnjigaDTO : INotifyPropertyChanged, IDataErrorInfo
     }
 
     // Puni ih dijalog, a kontroler pravi veze knjiga-autor
-    public List<int> AutorIds { get; set; } = new();
+    private List<int> autorIds = new();
+    public List<int> AutorIds
+    {
+        get { return autorIds; }
+        set { autorIds = value; OnPropertyChanged("AutorIds"); }
+    }
 
     // ---------- Validacija ----------
 
@@ -85,15 +90,21 @@ public class KnjigaDTO : INotifyPropertyChanged, IDataErrorInfo
                 case "Zanr": return ProvjeriTekst(Zanr);
                 case "GodinaIzdanja":
                     if (!int.TryParse(GodinaIzdanja, out int godina)) return "Unesite ceo broj.";
-                    if (godina < 1 || godina > DateTime.Now.Year) return $"Godina mora biti izmedju 1 i {DateTime.Now.Year}.";
+                    if (godina < 1 || godina > DateTime.Now.Year) return $"Godina mora biti između 1 i {DateTime.Now.Year}.";
                     return string.Empty;
                 case "Cena":
                     if (!ProcitajCenu(Cena, out double broj)) return "Unesite broj (npr. 990.50).";
-                    if (broj < 0) return "Cena ne moze biti negativna.";
+                    if (broj < 0) return "Cena ne može biti negativna.";
                     return string.Empty;
                 case "BrojStrana":
                     if (!int.TryParse(BrojStrana, out int strane)) return "Unesite ceo broj.";
                     if (strane < 1) return "Broj strana mora biti najmanje 1.";
+                    return string.Empty;
+                case "IzdavacId":
+                    if (IzdavacId == null) return "Izaberite izdavača.";
+                    return string.Empty;
+                case "AutorIds":
+                    if (AutorIds.Count == 0) return "Izaberite bar jednog autora.";
                     return string.Empty;
             }
             return string.Empty;
@@ -117,7 +128,7 @@ public class KnjigaDTO : INotifyPropertyChanged, IDataErrorInfo
 
     private readonly string[] _validatedProperties =
     {
-        "Isbn", "Naziv", "Zanr", "GodinaIzdanja", "Cena", "BrojStrana"
+        "Isbn", "Naziv", "Zanr", "GodinaIzdanja", "Cena", "BrojStrana", "IzdavacId", "AutorIds"
     };
 
     public bool IsValid
@@ -149,7 +160,7 @@ public class KnjigaDTO : INotifyPropertyChanged, IDataErrorInfo
         cena = knjiga.Cena.ToString(CultureInfo.InvariantCulture);
         brojStrana = knjiga.BrojStrana.ToString();
         izdavacId = knjiga.IzdavacId;
-        AutorIds = knjiga.Autori.Select(a => a.Id).ToList();
+        autorIds = knjiga.Autori.Select(a => a.Id).ToList();
     }
 
     // Poziva se samo kad je IsValid true, pa Parse ne moze da pukne

@@ -35,8 +35,9 @@ public partial class App : Application
         PosetilacController posetilacController = new PosetilacController(posetilacService, adresaService, posetilacDao);
         AutorController autorController = new AutorController(autorService, adresaService, izdavacService, autorDao);
         KnjigaController knjigaController = new KnjigaController(knjigaService, knjigaDao);
+        IzdavacController izdavacController = new IzdavacController(izdavacService, izdavacDao);
 
-        MainWindow mainWindow = new MainWindow(posetilacController, autorController, knjigaController);
+        MainWindow mainWindow = new MainWindow(posetilacController, autorController, knjigaController, izdavacController);
         mainWindow.Show();
     }
 }
