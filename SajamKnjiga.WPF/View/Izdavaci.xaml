@@ -1,0 +1,13 @@
+﻿<Window x:Class="SajamKnjiga.WPF.View.Izdavaci"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Izdavači" Width="600" Height="350" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DataGrid Margin="10" ItemsSource="{Binding ListaIzdavaca}"
+              AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Šifra" Binding="{Binding Sifra}" Width="*"/>
+            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*"/>
+            <DataGridTextColumn Header="Šef" Binding="{Binding Sef}" Width="2*"/>
+        </DataGrid.Columns>
+    </DataGrid>
+</Window>
