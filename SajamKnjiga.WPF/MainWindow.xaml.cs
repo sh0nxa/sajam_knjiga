@@ -102,6 +102,18 @@ public partial class MainWindow : Window, IObserver
     }
     private void Izmeni_Click(object sender, RoutedEventArgs e)
     {
+        if (Tabovi.SelectedIndex == 0)
+        {
+            if (SelectedPosetilac == null)
+            {
+                MessageBox.Show("Izaberite posetioca za izmenu.", "Izmena", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            IzmenaPosetioca dijalog = new IzmenaPosetioca(_posetilacController, SelectedPosetilac.Id);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
     }
 
     private void Obrisi_Click(object sender, RoutedEventArgs e)
