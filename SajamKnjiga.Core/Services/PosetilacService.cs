@@ -26,6 +26,32 @@ public class PosetilacService
 
     public List<Posetilac> GetPosetioci() { return _posetilacDao.GetAll(); }
 
+    // Jedna rijec: prezime. Dve rijeci: prezime, ime. Tri rijeci: broj karte, ime, prezime.
+    public List<Posetilac> PretraziPosetioce(string upit)
+    {
+        List<Posetilac> posetioci = _posetilacDao.GetAll();
+        if (string.IsNullOrWhiteSpace(upit)) return posetioci;
+
+        string[] reci = Pretraga.RazdvojReci(upit);
+        if (reci[0] == string.Empty) return new List<Posetilac>(); // prva rijec je obavezna
+
+        switch (reci.Length)
+        {
+            case 1:
+                return posetioci.FindAll(p => Pretraga.Sadrzi(p.Prezime, reci[0]));
+            case 2:
+                return posetioci.FindAll(p => Pretraga.Sadrzi(p.Prezime, reci[0])
+                    && Pretraga.Sadrzi(p.Ime, reci[1]));
+            case 3:
+                return posetioci.FindAll(p => Pretraga.Sadrzi(p.BrojClanskeKarte, reci[0])
+                    && Pretraga.Sadrzi(p.Ime, reci[1])
+                    && Pretraga.Sadrzi(p.Prezime, reci[2]));
+            default:
+                return new List<Posetilac>();
+        }
+    }
+
+
     public Posetilac DodajPosetioca(Posetilac posetilac)
     {
         Posetilac novi = _posetilacDao.Add(posetilac);
