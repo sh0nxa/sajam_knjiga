@@ -3,6 +3,8 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.11.12315.225
 MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SajamKnjiga.WPF", "SajamKnjiga.WPF\SajamKnjiga.WPF.csproj", "{73B4623F-4F4F-4D37-A6AC-AD7B4EF20FFC}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SajamKnjiga.ConsoleApp", "SajamKnjiga.ConsoleApp\SajamKnjiga.ConsoleApp.csproj", "{F9877A3B-4D2B-4F37-8646-852673522317}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SajamKnjiga.Core", "SajamKnjiga.Core\SajamKnjiga.Core.csproj", "{C63A5B26-48BA-4103-80EF-F1E23A44895F}"
@@ -11,8 +13,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		README.md = README.md
 	EndProjectSection
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SajamKnjiga.WPF", "SajamKnjiga.WPF\SajamKnjiga.WPF.csproj", "{73B4623F-4F4F-4D37-A6AC-AD7B4EF20FFC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
