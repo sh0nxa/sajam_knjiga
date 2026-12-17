@@ -143,6 +143,81 @@ public partial class MainWindow : Window, IObserver
 
     private void Obrisi_Click(object sender, RoutedEventArgs e)
     {
+        if (Tabovi.SelectedIndex == 0) ObrisiPosetioca();
+        else if (Tabovi.SelectedIndex == 1) ObrisiAutora();
+        else if (Tabovi.SelectedIndex == 2) ObrisiKnjigu();
+    }
+
+    private void ObrisiPosetioca()
+    {
+        if (SelectedPosetilac == null)
+        {
+            MessageBox.Show("Izaberite posetioca za brisanje.", "Brisanje", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        string poruka = $"Da li ste sigurni da želite da obrišete posetioca {SelectedPosetilac.Ime} {SelectedPosetilac.Prezime}?\n\n" +
+            "Brišu se i sve kupovine i lista želja ovog posetioca.";
+
+        if (PotvrdiBrisanje(poruka, "Brisanje posetioca"))
+        {
+            _posetilacController.Obrisi(SelectedPosetilac.Id);
+        }
+    }
+
+    private void ObrisiAutora()
+    {
+        if (SelectedAutor == null)
+        {
+            MessageBox.Show("Izaberite autora za brisanje.", "Brisanje", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        string poruka = $"Da li ste sigurni da želite da obrišete autora {SelectedAutor.Ime} {SelectedAutor.Prezime}?\n\n" +
+            "Autor se uklanja i sa svojih knjiga.";
+
+        Izdavac? izdavac = _autorController.IzdavacKomeJeSef(SelectedAutor.Id);
+        if (izdavac != null)
+        {
+            poruka += $"\nAutor je šef izdavača \"{izdavac.Naziv}\", koji ostaje bez šefa.";
+        }
+
+        if (PotvrdiBrisanje(poruka, "Brisanje autora"))
+        {
+            _autorController.Obrisi(SelectedAutor.Id);
+        }
+    }
+
+    private void ObrisiKnjigu()
+    {
+        if (SelectedKnjiga == null)
+        {
+            MessageBox.Show("Izaberite knjigu za brisanje.", "Brisanje", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        // Kupovina ne moze da postoji bez knjige, zato se takva knjiga ne brise
+        if (_knjigaController.ImaKupovine(SelectedKnjiga.Id))
+        {
+            MessageBox.Show($"Knjiga \"{SelectedKnjiga.Naziv}\" ima kupovine i ne može se obrisati.",
+                "Brisanje knjige", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        string poruka = $"Da li ste sigurni da želite da obrišete knjigu \"{SelectedKnjiga.Naziv}\"?\n\n" +
+            "Knjiga se uklanja i sa lista želja.";
+
+        if (PotvrdiBrisanje(poruka, "Brisanje knjige"))
+        {
+            _knjigaController.Obrisi(SelectedKnjiga.Id);
+        }
+    }
+
+    // MessageBox sa Yes/No kao na vjezbama 8. Vraca true samo ako je korisnik kliknuo Yes.
+    private bool PotvrdiBrisanje(string poruka, string naslov)
+    {
+        MessageBoxResult odgovor = MessageBox.Show(poruka, naslov, MessageBoxButton.YesNo, MessageBoxImage.Warning);
+        return odgovor == MessageBoxResult.Yes;
     }
 
     private void Pretrazi_Click(object sender, RoutedEventArgs e)
