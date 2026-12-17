@@ -25,6 +25,12 @@ public class PosetilacController
         return _posetilacService.GetPosetioci();
     }
 
+    // Prazan upit vraca sve
+    public List<Posetilac> Pretrazi(string upit)
+    {
+        return _posetilacService.PretraziPosetioce(upit);
+    }
+
     // U dijalogu se posjetilac i adresa unose zajedno: prvo se snimi adresa, pa posjetilac dobije njen ID
     public Posetilac Dodaj(Posetilac posetilac, Adresa adresa)
     {

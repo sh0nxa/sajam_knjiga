@@ -27,6 +27,12 @@ public class AutorController
         return _autorService.GetAutori();
     }
 
+    // Prazan upit vraca sve
+    public List<Autor> Pretrazi(string upit)
+    {
+        return _autorService.PretraziAutore(upit);
+    }
+
     public Autor Dodaj(Autor autor, Adresa adresa)
     {
         autor.AdresaId = _adresaService.DodajAdresu(adresa).Id;

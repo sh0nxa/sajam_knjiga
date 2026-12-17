@@ -24,6 +24,28 @@ public class AutorService
 
     public List<Autor> GetAutori() { return _autorDao.GetAll(); }
 
+    // Jedna rijec: prezime. Dve rijeci: prezime, ime.
+    public List<Autor> PretraziAutore(string upit)
+    {
+        List<Autor> autori = _autorDao.GetAll();
+        if (string.IsNullOrWhiteSpace(upit)) return autori;
+
+        string[] reci = Pretraga.RazdvojReci(upit);
+        if (reci[0] == string.Empty) return new List<Autor>(); // prva rijec je obavezna
+
+        switch (reci.Length)
+        {
+            case 1:
+                return autori.FindAll(a => Pretraga.Sadrzi(a.Prezime, reci[0]));
+            case 2:
+                return autori.FindAll(a => Pretraga.Sadrzi(a.Prezime, reci[0])
+                    && Pretraga.Sadrzi(a.Ime, reci[1]));
+            default:
+                return new List<Autor>();
+        }
+    }
+
+
     public Autor DodajAutora(Autor autor)
     {
         Autor novi = _autorDao.Add(autor);

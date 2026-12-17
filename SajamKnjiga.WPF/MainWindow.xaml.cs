@@ -1,11 +1,12 @@
-﻿using System.Collections.ObjectModel;
-using System.Windows;
-using System.Windows.Threading;
-using SajamKnjiga.Core.Controllers;
+﻿using SajamKnjiga.Core.Controllers;
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.Core.Observer;
 using SajamKnjiga.WPF.DTO;
 using SajamKnjiga.WPF.View;
+using System.Collections.ObjectModel;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace SajamKnjiga.WPF;
 
@@ -25,6 +26,9 @@ public partial class MainWindow : Window, IObserver
     // Oznaceni redovi, trebaju za izmjenu i brisanje
     public PosetilacDTO? SelectedPosetilac { get; set; }
     public AutorDTO? SelectedAutor { get; set; }
+
+    // Upit za svaki tab posebno: Posetioci, Autori, Knjige. Prazan upit prikazuje sve.
+    private readonly string[] _upiti = { "", "", "" };
     public KnjigaDTO? SelectedKnjiga { get; set; }
 
     public MainWindow(PosetilacController posetilacController, AutorController autorController, KnjigaController knjigaController, IzdavacController izdavacController)
@@ -53,13 +57,13 @@ public partial class MainWindow : Window, IObserver
     public void Update()
     {
         Posetioci.Clear();
-        foreach (Posetilac posetilac in _posetilacController.GetAll()) Posetioci.Add(new PosetilacDTO(posetilac));
+        foreach (Posetilac posetilac in _posetilacController.Pretrazi(_upiti[0])) Posetioci.Add(new PosetilacDTO(posetilac));
 
         Autori.Clear();
-        foreach (Autor autor in _autorController.GetAll()) Autori.Add(new AutorDTO(autor));
+        foreach (Autor autor in _autorController.Pretrazi(_upiti[1])) Autori.Add(new AutorDTO(autor));
 
         Knjige.Clear();
-        foreach (Knjiga knjiga in _knjigaController.GetAll()) Knjige.Add(new KnjigaDTO(knjiga));
+        foreach (Knjiga knjiga in _knjigaController.Pretrazi(_upiti[2])) Knjige.Add(new KnjigaDTO(knjiga));
     }
 
     // Datum i vrijeme u status baru, osvjezava se svake sekunde
@@ -220,8 +224,18 @@ public partial class MainWindow : Window, IObserver
         return odgovor == MessageBoxResult.Yes;
     }
 
+    // Pretrazuje samo tabelu otvorenog taba , ostale dvije zadrzavaju svoj upit
     private void Pretrazi_Click(object sender, RoutedEventArgs e)
     {
+        _upiti[Tabovi.SelectedIndex] = PoljePretrage.Text;
+        Update();
+    }
+
+    // Kad se promijeni tab, u polju se prikaze upit tog taba.
+    // Isti dogadjaj stize i kad se oznaci red u tabeli, zato se provjerava Source.
+    private void Tabovi_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (e.Source == Tabovi) PoljePretrage.Text = _upiti[Tabovi.SelectedIndex];
     }
 
     // DAO upisuje u CSV posle svake izmjene, pa ovdje nema sta dodatno da se snimi

@@ -25,6 +25,13 @@ public class KnjigaService
     }
 
     public List<Knjiga> GetKnjige() { return _knjigaDao.GetAll(); }
+    
+    // Dio naziva ili dio ISBN-a. Upit se ne dijeli po zarezu, jer i naziv moze da ima zarez.
+    public List<Knjiga> PretraziKnjige(string upit)
+    {
+        string tekst = upit.Trim();
+        return _knjigaDao.GetAll().FindAll(k => Pretraga.Sadrzi(k.Naziv, tekst) || Pretraga.Sadrzi(k.Isbn, tekst));
+    }
 
     public Knjiga DodajKnjigu(Knjiga knjiga)
     {

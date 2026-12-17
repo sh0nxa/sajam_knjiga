@@ -22,6 +22,12 @@ public class KnjigaController
         return _knjigaService.GetKnjige();
     }
 
+    // Prazan upit vraca sve
+    public List<Knjiga> Pretrazi(string upit)
+    {
+        return _knjigaService.PretraziKnjige(upit);
+    }
+
     // Knjiga se prvo snimi (da dobije ID), pa joj se dodaju autori
     public Knjiga Dodaj(Knjiga knjiga, List<int> autorIds)
     {

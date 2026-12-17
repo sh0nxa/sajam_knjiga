@@ -89,7 +89,7 @@
             <!-- Pretraga je desno, kao na slici 3 u specifikaciji -->
             <ToolBar DockPanel.Dock="Right" ToolBarTray.IsLocked="True">
                 <TextBox x:Name="PoljePretrage" Width="250" BorderBrush="Gray" VerticalContentAlignment="Center"
-                         ToolTip="Unesite tekst za pretragu"/>
+                                ToolTip="Posetioci: prezime / prezime, ime / broj karte, ime, prezime&#10;Autori: prezime / prezime, ime&#10;Knjige: deo naziva ili ISBN-a"/>
                 <Button Click="Pretrazi_Click" ToolTip="Pretraži">
                     <TextBlock Style="{StaticResource ToolbarIkonica}" Text="&#xE721;"/>
                 </Button>
@@ -118,7 +118,7 @@
             </StatusBarItem>
         </StatusBar>
 
-        <TabControl x:Name="Tabovi" Margin="10">
+        <TabControl x:Name="Tabovi" Margin="10" SelectionChanged="Tabovi_SelectionChanged">
             <TabItem Header="Posetioci">
                 <DataGrid ItemsSource="{Binding Posetioci}" SelectedItem="{Binding SelectedPosetilac}">
                     <DataGrid.Columns>
