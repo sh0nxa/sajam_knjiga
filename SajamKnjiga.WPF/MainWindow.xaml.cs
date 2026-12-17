@@ -86,6 +86,12 @@ public partial class MainWindow : Window, IObserver
             dijalog.Owner = this;
             dijalog.ShowDialog();
         }
+        else if (Tabovi.SelectedIndex == 1)
+        {
+            DodavanjeAutora dijalog = new DodavanjeAutora(_autorController);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
     }
     private void Izmeni_Click(object sender, RoutedEventArgs e)
     {
