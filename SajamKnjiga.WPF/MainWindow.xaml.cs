@@ -114,6 +114,18 @@ public partial class MainWindow : Window, IObserver
             dijalog.Owner = this;
             dijalog.ShowDialog();
         }
+        else if (Tabovi.SelectedIndex == 1)
+        {
+            if (SelectedAutor == null)
+            {
+                MessageBox.Show("Izaberite autora za izmenu.", "Izmena", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            IzmenaAutora dijalog = new IzmenaAutora(_autorController, SelectedAutor.Id);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
     }
 
     private void Obrisi_Click(object sender, RoutedEventArgs e)
