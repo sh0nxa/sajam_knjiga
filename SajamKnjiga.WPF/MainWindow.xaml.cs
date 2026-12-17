@@ -102,6 +102,43 @@ public partial class MainWindow : Window, IObserver
     }
     private void Izmeni_Click(object sender, RoutedEventArgs e)
     {
+        if (Tabovi.SelectedIndex == 0)
+        {
+            if (SelectedPosetilac == null)
+            {
+                MessageBox.Show("Izaberite posetioca za izmenu.", "Izmena", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            IzmenaPosetioca dijalog = new IzmenaPosetioca(_posetilacController, SelectedPosetilac.Id);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
+        else if (Tabovi.SelectedIndex == 1)
+        {
+            if (SelectedAutor == null)
+            {
+                MessageBox.Show("Izaberite autora za izmenu.", "Izmena", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            IzmenaAutora dijalog = new IzmenaAutora(_autorController, SelectedAutor.Id);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
+        else if (Tabovi.SelectedIndex == 2)
+        {
+            if (SelectedKnjiga == null)
+            {
+                MessageBox.Show("Izaberite knjigu za izmenu.", "Izmena", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            IzmenaKnjige dijalog = new IzmenaKnjige(_knjigaController, _autorController, _izdavacController,
+                SelectedKnjiga.Id);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
     }
 
     private void Obrisi_Click(object sender, RoutedEventArgs e)

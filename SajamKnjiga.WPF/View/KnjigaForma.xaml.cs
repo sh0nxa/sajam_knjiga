@@ -18,6 +18,14 @@ public partial class KnjigaForma : UserControl
         ListaIzdavaca.ItemsSource = izdavaci.Select(i => new IzdavacDTO(i)).ToList();
         ListaAutora.ItemsSource = autori.Select(a => new AutorDTO(a)).ToList();
     }
+    // Kod izmjene: oznaci autore koje knjiga vec ima
+    public void OznaciAutore(List<int> autorIds)
+    {
+        foreach (AutorDTO autor in ListaAutora.Items)
+        {
+            if (autorIds.Contains(autor.Id)) ListaAutora.SelectedItems.Add(autor);
+        }
+    }
 
     // Poziva se na svaki klik u listi: DTO dobije ID-jeve svih oznacenih autora
     private void ListaAutora_SelectionChanged(object sender, SelectionChangedEventArgs e)
