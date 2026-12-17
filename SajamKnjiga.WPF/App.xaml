@@ -2,6 +2,20 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Application.Resources>
+        <!-- Crvena poruka ispod polja, isto kao u ValidationExample (vjezbe 8) -->
+        <ControlTemplate x:Key="ValidationTemplate">
+            <StackPanel>
+                <AdornedElementPlaceholder/>
+                <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red"/>
+            </StackPanel>
+        </ControlTemplate>
 
+        <!-- Tekstualno polje u formama. Donja margina ostavlja mjesto za poruku o gresci. -->
+        <Style x:Key="PoljeZaUnos" TargetType="TextBox">
+            <Setter Property="Margin" Value="0 0 0 20"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ValidationTemplate}"/>
+        </Style>
     </Application.Resources>
 </Application>

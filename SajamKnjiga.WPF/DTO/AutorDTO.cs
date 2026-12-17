@@ -102,8 +102,8 @@ public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
                 case "Ime": return ProvjeriTekst(Ime);
                 case "Prezime": return ProvjeriTekst(Prezime);
                 case "DatumRodjenja":
-                    if (DatumRodjenja == null) return "Datum rodjenja je obavezan.";
-                    if (DatumRodjenja > DateTime.Today) return "Datum rodjenja ne moze biti u buducnosti.";
+                    if (DatumRodjenja == null) return "Datum rođenja je obavezan.";
+                    if (DatumRodjenja > DateTime.Today) return "Datum rođenja ne može biti u budućnosti.";
                     return string.Empty;
                 case "Telefon":
                     if (string.IsNullOrWhiteSpace(Telefon)) return "Polje je obavezno.";
