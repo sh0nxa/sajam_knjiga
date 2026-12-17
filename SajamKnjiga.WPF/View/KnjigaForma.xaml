@@ -1,0 +1,61 @@
+﻿<UserControl x:Class="SajamKnjiga.WPF.View.KnjigaForma"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- Vazi za sva tekstualna polja u formi, a izgled je u App.xaml -->
+        <Style TargetType="TextBox" BasedOn="{StaticResource PoljeZaUnos}"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="140"/>
+            <ColumnDefinition Width="270"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0">ISBN *</Label>
+        <Label Grid.Row="1" Grid.Column="0">Naziv *</Label>
+        <Label Grid.Row="2" Grid.Column="0">Žanr *</Label>
+        <Label Grid.Row="3" Grid.Column="0">Godina izdanja *</Label>
+        <Label Grid.Row="4" Grid.Column="0">Cena *</Label>
+        <Label Grid.Row="5" Grid.Column="0">Broj strana *</Label>
+        <Label Grid.Row="6" Grid.Column="0">Izdavač *</Label>
+        <Label Grid.Row="7" Grid.Column="0">Autori *</Label>
+
+        <TextBox Grid.Row="0" Grid.Column="1"
+                 Text="{Binding Isbn, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+        <TextBox Grid.Row="1" Grid.Column="1"
+                 Text="{Binding Naziv, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+        <TextBox Grid.Row="2" Grid.Column="1"
+                 Text="{Binding Zanr, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+        <TextBox Grid.Row="3" Grid.Column="1"
+                 Text="{Binding GodinaIzdanja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+        <TextBox Grid.Row="4" Grid.Column="1"
+                 Text="{Binding Cena, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+        <TextBox Grid.Row="5" Grid.Column="1"
+                 Text="{Binding BrojStrana, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+        <!-- Prikazuje se naziv izdavaca, a u DTO ide njegov ID -->
+        <ComboBox x:Name="ListaIzdavaca" Grid.Row="6" Grid.Column="1" Height="24" Margin="0 0 0 20"
+                  DisplayMemberPath="Naziv" SelectedValuePath="Id"
+                  SelectedValue="{Binding IzdavacId, ValidatesOnDataErrors=True}"
+                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+
+        <!-- SelectedItems ne moze da se veze, pa izbor upisuje ListaAutora_SelectionChanged.
+             Tag je vezan samo zato da se ispod liste prikaze poruka o gresci. -->
+        <ListBox x:Name="ListaAutora" Grid.Row="7" Grid.Column="1" Height="90" Margin="0 0 0 20"
+                 DisplayMemberPath="ImePrezime" SelectionMode="Multiple"
+                 SelectionChanged="ListaAutora_SelectionChanged"
+                 Tag="{Binding AutorIds, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+    </Grid>
+</UserControl>

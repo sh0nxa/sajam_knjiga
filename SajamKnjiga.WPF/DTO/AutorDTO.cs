@@ -86,6 +86,12 @@ public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
         set { if (value != drzava) { drzava = value; OnPropertyChanged("Drzava"); } }
     }
 
+    // za listu autora u dijalogu za knjigu
+    public string ImePrezime
+    {
+        get { return $"{ime} {prezime}"; }
+    }
+
     // ---------- Validacija (vjezbe 8) ----------
 
     public string Error => string.Empty;

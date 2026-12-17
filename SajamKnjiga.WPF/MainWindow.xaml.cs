@@ -15,6 +15,7 @@ public partial class MainWindow : Window, IObserver
     private readonly PosetilacController _posetilacController;
     private readonly AutorController _autorController;
     private readonly KnjigaController _knjigaController;
+    private readonly IzdavacController _izdavacController;
 
     // Za njih su vezane tabele. ObservableCollection sama javlja tabeli kad se red doda ili obrise.
     public ObservableCollection<PosetilacDTO> Posetioci { get; } = new();
@@ -26,8 +27,7 @@ public partial class MainWindow : Window, IObserver
     public AutorDTO? SelectedAutor { get; set; }
     public KnjigaDTO? SelectedKnjiga { get; set; }
 
-    public MainWindow(PosetilacController posetilacController, AutorController autorController,
-        KnjigaController knjigaController)
+    public MainWindow(PosetilacController posetilacController, AutorController autorController, KnjigaController knjigaController, IzdavacController izdavacController)
     {
         InitializeComponent();
         DataContext = this;
@@ -39,6 +39,7 @@ public partial class MainWindow : Window, IObserver
         _posetilacController = posetilacController;
         _autorController = autorController;
         _knjigaController = knjigaController;
+        _izdavacController = izdavacController; 
 
         _posetilacController.Subscribe(this);
         _autorController.Subscribe(this);
@@ -89,6 +90,12 @@ public partial class MainWindow : Window, IObserver
         else if (Tabovi.SelectedIndex == 1)
         {
             DodavanjeAutora dijalog = new DodavanjeAutora(_autorController);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
+        else if (Tabovi.SelectedIndex == 2)
+        {
+            DodavanjeKnjige dijalog = new DodavanjeKnjige(_knjigaController, _autorController, _izdavacController);
             dijalog.Owner = this;
             dijalog.ShowDialog();
         }

@@ -12,8 +12,4 @@
     <ProjectReference Include="..\SajamKnjiga.Core\SajamKnjiga.Core.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="DTO\" />
-  </ItemGroup>
-
 </Project>
