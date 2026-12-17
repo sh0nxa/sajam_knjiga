@@ -249,6 +249,9 @@ public partial class MainWindow : Window, IObserver
 
     private void OtvoriIzdavace_Click(object sender, RoutedEventArgs e)
     {
+        Izdavaci prozor = new Izdavaci(_izdavacController);
+        prozor.Owner = this;
+        prozor.ShowDialog();
     }
 
     private void Zatvori_Click(object sender, RoutedEventArgs e)
