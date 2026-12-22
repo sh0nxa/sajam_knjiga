@@ -39,6 +39,11 @@ public class Posetilac : ISerializable
             return Kupovine.Average(k => k.Ocena);
         }
     }
+    // Zbir trenutnih cijena kupljenih knjiga, jer kupovina ne cuva svoju cijenu
+    public double UkupnoPotroseno
+    {
+        get { return Kupovine.Sum(k => k.Knjiga?.Cena ?? 0); }
+    }
 
     public Posetilac()
     {

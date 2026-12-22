@@ -28,7 +28,8 @@ IzdavacService izdavacService = new IzdavacService(izdavacDao, autorDao, knjigaD
 AutorService autorService = new AutorService(autorDao, knjigaAutorDao, adresaService, izdavacService, povezivanje);
 KnjigaService knjigaService = new KnjigaService(knjigaDao, autorDao, kupovinaDao, knjigaAutorDao,
     listaZeljaDao, povezivanje);
-KupovinaService kupovinaService = new KupovinaService(kupovinaDao, posetilacDao, knjigaDao, povezivanje);
+KupovinaService kupovinaService = new KupovinaService(kupovinaDao, posetilacDao, knjigaDao,
+    listaZeljaDao, povezivanje);
 
 MainConsoleView mainView = new MainConsoleView(adresaService, posetilacService, autorService,
     izdavacService, knjigaService, kupovinaService);
