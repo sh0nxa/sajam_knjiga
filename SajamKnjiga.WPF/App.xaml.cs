@@ -31,13 +31,17 @@ public partial class App : Application
         AutorService autorService = new AutorService(autorDao, knjigaAutorDao, adresaService, izdavacService, povezivanje);
         KnjigaService knjigaService = new KnjigaService(knjigaDao, autorDao, kupovinaDao, knjigaAutorDao,
             listaZeljaDao, povezivanje);
+        KupovinaService kupovinaService = new KupovinaService(kupovinaDao, posetilacDao, knjigaDao,
+    listaZeljaDao, povezivanje);
 
         PosetilacController posetilacController = new PosetilacController(posetilacService, adresaService, posetilacDao);
         AutorController autorController = new AutorController(autorService, adresaService, izdavacService, autorDao);
         KnjigaController knjigaController = new KnjigaController(knjigaService, knjigaDao);
         IzdavacController izdavacController = new IzdavacController(izdavacService, izdavacDao);
+        KupovinaController kupovinaController = new KupovinaController(kupovinaService, kupovinaDao);
 
-        MainWindow mainWindow = new MainWindow(posetilacController, autorController, knjigaController, izdavacController);
+        MainWindow mainWindow = new MainWindow(posetilacController, autorController, knjigaController,
+    izdavacController, kupovinaController);
         mainWindow.Show();
     }
 }
